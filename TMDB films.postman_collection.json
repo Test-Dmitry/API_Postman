@@ -1,0 +1,258 @@
+{
+	"info": {
+		"_postman_id": "e5a8aa2e-8dcd-4013-a217-43a04fe3c88c",
+		"name": "TMDB films",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "43323835"
+	},
+	"item": [
+		{
+			"name": "Популярные фильмы",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://api.themoviedb.org/3/movie/popular?api_key=1186a54540b8cb1bcb34cf2478805f4c&language=ru-RUS&page=1",
+					"protocol": "https",
+					"host": [
+						"api",
+						"themoviedb",
+						"org"
+					],
+					"path": [
+						"3",
+						"movie",
+						"popular"
+					],
+					"query": [
+						{
+							"key": "api_key",
+							"value": "1186a54540b8cb1bcb34cf2478805f4c"
+						},
+						{
+							"key": "language",
+							"value": "ru-RUS"
+						},
+						{
+							"key": "page",
+							"value": "1"
+						}
+					]
+				},
+				"description": "### Request Description\n\nThis endpoint makes an HTTP GET request to retrieve a list of popular movies. The request includes the API key for authentication, language parameter for the desired language, and the page number for paginated results.\n\n### Request Body\n\n- None\n    \n\n### Response Body\n\nThe response is a JSON object with the following schema:\n\n``` json\n{\n  \"page\": integer,\n  \"results\": [\n    {\n      \"adult\": boolean,\n      \"backdrop_path\": string,\n      \"genre_ids\": [integer],\n      \"id\": integer,\n      \"original_language\": string,\n      \"original_title\": string,\n      \"overview\": string,\n      \"popularity\": number,\n      \"poster_path\": string,\n      \"release_date\": string,\n      \"title\": string,\n      \"video\": boolean,\n      \"vote_average\": number,\n      \"vote_count\": integer\n    }\n  ],\n  \"total_pages\": integer,\n  \"total_results\": integer\n}\n\n ```\n\nThe response includes the page number, an array of movie objects with details such as adult content, backdrop path, genre IDs, movie ID, original language, title, overview, popularity, poster path, release date, video availability, vote average, and vote count. Additionally, the total number of pages and total results are provided for pagination."
+			},
+			"response": []
+		},
+		{
+			"name": "Поиск по названию",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://api.themoviedb.org/3/search/movie?api_key=1186a54540b8cb1bcb34cf2478805f4c&query=Gentlemen",
+					"protocol": "https",
+					"host": [
+						"api",
+						"themoviedb",
+						"org"
+					],
+					"path": [
+						"3",
+						"search",
+						"movie"
+					],
+					"query": [
+						{
+							"key": "api_key",
+							"value": "1186a54540b8cb1bcb34cf2478805f4c"
+						},
+						{
+							"key": "query",
+							"value": "Gentlemen"
+						}
+					]
+				},
+				"description": "### Search Movie\n\nThis endpoint makes an HTTP GET request to search for movies using the provided query.\n\n#### Request\n\nThe request to this endpoint includes the following query parameters:\n\n- `api_key` (string, required): The API key for authentication.\n    \n- `query` (string, required): The search query for the movie.\n    \n\n#### Response\n\nThe response to this request will be a JSON object representing the search results for the movie query. The JSON schema for the response can be found below:\n\n``` json\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"page\": {\n      \"type\": \"integer\"\n    },\n    \"total_results\": {\n      \"type\": \"integer\"\n    },\n    \"total_pages\": {\n      \"type\": \"integer\"\n    },\n    \"results\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"id\": {\n            \"type\": \"integer\"\n          },\n          \"title\": {\n            \"type\": \"string\"\n          },\n          \"overview\": {\n            \"type\": \"string\"\n          },\n          \"release_date\": {\n            \"type\": \"string\"\n          },\n          \"poster_path\": {\n            \"type\": \"string\"\n          },\n          \"backdrop_path\": {\n            \"type\": \"string\"\n          },\n          \"popularity\": {\n            \"type\": \"number\"\n          },\n          \"vote_count\": {\n            \"type\": \"integer\"\n          },\n          \"vote_average\": {\n            \"type\": \"number\"\n          }\n        }\n      }\n    }\n  }\n}\n\n ```"
+			},
+			"response": []
+		},
+		{
+			"name": "Описание по фильму",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "api_key",
+						"value": "1186a54540b8cb1bcb34cf2478805f4c",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://api.themoviedb.org/3/movie/100?api_key=1186a54540b8cb1bcb34cf2478805f4c",
+					"protocol": "https",
+					"host": [
+						"api",
+						"themoviedb",
+						"org"
+					],
+					"path": [
+						"3",
+						"movie",
+						"100"
+					],
+					"query": [
+						{
+							"key": "api_key",
+							"value": "1186a54540b8cb1bcb34cf2478805f4c"
+						}
+					]
+				},
+				"description": "This endpoint makes an HTTP GET request to retrieve details about a specific movie from The Movie Database (TMDb). The request includes the movie ID as a path parameter and the API key as a query parameter.\n\n### Request\n\n#### Request URL\n\n- `GET https://api.themoviedb.org/3/movie/100`\n    \n\n#### Request Query Parameters\n\n- `api_key` (string, required): The API key for accessing TMDb.\n    \n\n### Response\n\nThe response will include the details of the movie with the specified ID, such as its title, overview, release date, and other relevant information."
+			},
+			"response": []
+		},
+		{
+			"name": "Список жанров",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://api.themoviedb.org/3/genre/movie/list?api_key=1186a54540b8cb1bcb34cf2478805f4c&language=ru-RUS",
+					"protocol": "https",
+					"host": [
+						"api",
+						"themoviedb",
+						"org"
+					],
+					"path": [
+						"3",
+						"genre",
+						"movie",
+						"list"
+					],
+					"query": [
+						{
+							"key": "api_key",
+							"value": "1186a54540b8cb1bcb34cf2478805f4c"
+						},
+						{
+							"key": "language",
+							"value": "ru-RUS"
+						}
+					]
+				},
+				"description": "This endpoint makes an HTTP GET request to retrieve a list of movie genres in the specified language. The request includes the API key for authentication and the language parameter to specify the language for the response.\n\nThe response of this request can be documented as a JSON schema to define the structure of the data returned by the API endpoint."
+			},
+			"response": []
+		},
+		{
+			"name": "Поиск Дуэйна Джонсона",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://api.themoviedb.org/3/search/person?api_key=1186a54540b8cb1bcb34cf2478805f4c&query=Dwayne%20Johnson",
+					"protocol": "https",
+					"host": [
+						"api",
+						"themoviedb",
+						"org"
+					],
+					"path": [
+						"3",
+						"search",
+						"person"
+					],
+					"query": [
+						{
+							"key": "api_key",
+							"value": "1186a54540b8cb1bcb34cf2478805f4c"
+						},
+						{
+							"key": "query",
+							"value": "Dwayne%20Johnson"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Подробно про 1-го актера",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://api.themoviedb.org/3/person/1?api_key=1186a54540b8cb1bcb34cf2478805f4c",
+					"protocol": "https",
+					"host": [
+						"api",
+						"themoviedb",
+						"org"
+					],
+					"path": [
+						"3",
+						"person",
+						"1"
+					],
+					"query": [
+						{
+							"key": "api_key",
+							"value": "1186a54540b8cb1bcb34cf2478805f4c"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Рейтинги и обзоры фильма",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "api_key",
+			"value": "",
+			"type": "string"
+		}
+	]
+}
